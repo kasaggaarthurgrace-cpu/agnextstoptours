@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Uganda with A & G Nextstop Tours - Gorilla trekking, safari adventures, Lake Bunyonyi & more. Book your Pearl of Africa experience today!">
+    <meta name="keywords" content="Uganda tours, gorilla trekking, safari, Lake Bunyonyi, Queen Elizabeth Park, travel Uganda, Bwindi">
+    <meta name="author" content="A & G Nextstop Tours & Travels">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="A & G Nextstop Tours - Uganda Travel Experts">
+    <meta property="og:description" content="Experience the Pearl of Africa with our curated tours and adventures.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200">
+    <meta property="og:type" content="website">
+    
+    <title>A & G Nextstop Tours & Travels - Uganda | Gorilla Trekking & Safari Adventures</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --secondary: #F9A825;
+            --secondary-dark: #F57F17;
+            --dark: #1a1a1a;
+            --gray: #666;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 15px;
+        }
+        
+        .section { padding: 5rem 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(249, 168, 37, 0.4);
+        }
+        .btn:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(249, 168, 37, 0.6);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.6);
+        }
+
+        /* --- LOADING ANIMATION --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid rgba(46, 125, 50, 0.2);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--secondary); }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 25px; height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(46,125,50,0.9) 0%, rgba(26,26,26,0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 70px;
+        }
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px;
+            right: -20px; bottom: -20px;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        .about-img:hover img { transform: scale(1.03); }
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* --- DESTINATIONS --- */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .card-img {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .card:hover .card-img img { transform: scale(1.1); }
+        .card-badge {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .card-content { padding: 1.8rem; }
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+        .card-desc {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        /* --- GALLERY --- */
+        .gallery { background: var(--white); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(46,125,50,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: var(--white);
+            font-weight: 500;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px; right: 30px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover { transform: rotate(90deg); }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        .testimonials .section-title h2 { color: var(--white); }
+        .testimonials .section-title h2::after { background: var(--secondary); }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .author-avatar {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+        }
+        .author-info h4 { font-weight: 600; }
+        .author-info p { opacity: 0.9; font-size: 0.9rem; }
+        .stars { color: var(--secondary); margin-bottom: 1rem; }
+
+        /* --- FAQ --- */
+        .faq { background: var(--white); }
+        .faq-item {
+            background: var(--light);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .faq-question:hover { background: #e8f5e9; }
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.5rem;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--gray);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* --- BOOKING FORM --- */
+        .booking {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+        .booking-container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            max-width: 800px;
+            margin: auto;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.1);
+        }
+        .form-control::placeholder { color: #999; }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .payment-card {
+            border: 2px solid #e0e0e0;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light);
+        }
+        .payment-card:hover,
+        .payment-card.selected {
+            border-color: var(--primary);
+            background: #e8f5e9;
+            transform: translateY(-3px);
+        }
+        .payment-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .payment-card h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+        .payment-card small { color: var(--gray); font-size: 0.85rem; }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 0;
+        }
+        .newsletter-form {
+            max-width: 500px;
+            margin: 1.5rem auto 0;
+            display: flex;
+            gap: 10px;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        .newsletter-form button {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-form button:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.85);
+            padding: 4rem 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 40px; height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+
+        /* --- FLOATING BUTTONS --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            text-decoration: none;
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37,211,102,0.6);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px; right: 100px;
+            width: 50px; height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4);
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 2rem;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: modalSlide 0.3s ease;
+        }
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-icon {
+            width: 70px; height: 70px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .modal p { margin-bottom: 2rem; color: var(--gray); }
+        .modal-close {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal-close:hover { background: var(--primary-dark); }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img::before { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .payment-options { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px; left: 0; right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            .nav-links.active { transform: translateY(0); }
+            .hamburger { display: flex; }
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+            
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .section { padding: 3.5rem 0; }
+            .section-title h2 { font-size: 2rem; }
+            
+            .about-features { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            
+            .whatsapp-float { bottom: 20px; right: 20px; width: 55px; height: 55px; }
+            .back-to-top { right: 80px; bottom: 20px; width: 45px; height: 45px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .card-footer { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .payment-card small { display: block; margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-paw"></i>
+                A & G Nextstop
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover the <span style="color:var(--secondary)">Pearl of Africa</span></h1>
+            <p>Experience Uganda's breathtaking wildlife, pristine landscapes, and warm hospitality with our expertly curated tours.</p>
+            <div class="hero-btns">
+                <a href="#destinations" class="btn btn-primary">
+                    <i class="fas fa-compass"></i> Explore Tours
+                </a>
+                <a href="https://wa.me/256743931227" class="btn" style="background:white;color:var(--primary)">
+                    <i class="fab fa-whatsapp"></i> Chat With Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=800" alt="Uganda Gorilla Trekking">
+                </div>
+                <div class="about-content animate-on-scroll">
+                    <h3>Your Trusted Uganda Travel Partner</h3>
+                    <p>With over 10 years of experience, A & G Nextstop Tours & Travels specializes in creating unforgettable African adventures. We're locally owned, eco-conscious, and passionate about showcasing Uganda's natural wonders.</p>
+                    <div class="about-features">
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Licensed & Insured</div>
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Expert Local Guides</div>
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Small Group Tours</div>
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> 24/7 Support</div>
+                    </div>
+                    <a href="#booking" class="btn btn-primary">Start Your Journey</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Destinations</h2>
+            </div>
+            <div class="destinations-grid">
+                <!-- Card 1: Gorilla Trekking -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=800" alt="Gorilla Trekking Uganda">
+                        <span class="card-badge" style="background:#e53935;color:white">Premium</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Gorilla Trekking Experience</h3>
+                        <p class="card-desc">Once-in-a-lifetime encounter with mountain gorillas in Bwindi Impenetrable Forest. Permit assistance included.</p>
+                        <div class="card-footer">
+                            <div class="price">$750 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Gorilla Trekking')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Queen Elizabeth -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1547471080-75451c1c6424?w=800" alt="Queen Elizabeth National Park Safari">
+                        <span class="card-badge">Best Seller</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Queen Elizabeth Safari</h3>
+                        <p class="card-desc">Witness tree-climbing lions, elephants, and diverse wildlife. Game drives and Kazinga Channel boat cruise.</p>
+                        <div class="card-footer">
+                            <div class="price">$200 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Queen Elizabeth NP')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Lake Bunyonyi -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1572536147278-ac53a027438e?w=800" alt="Lake Bunyonyi Uganda">
+                        <span class="card-badge">Romantic</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Lake Bunyonyi Getaway</h3>
+                        <p class="card-desc">Relax on one of Africa's deepest lakes. Enjoy canoeing, island hopping, and stunning sunset views.</p>
+                        <div class="card-footer">
+                            <div class="price">$120 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Lake Bunyonyi')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Mahoma Falls -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1432405972618-c23e763198f9?w=800" alt="Mahoma Falls Bwindi">
+                        <span class="card-badge">Adventure</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mahoma Falls Adventure</h3>
+                        <p class="card-desc">Hike through Bwindi Impenetrable Forest to discover this hidden waterfall. Perfect for birdwatchers.</p>
+                        <div class="card-footer">
+                            <div class="price">$50 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Mahoma Falls')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5: Murchison Falls -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800" alt="Murchison Falls Uganda">
+                        <span class="card-badge">Popular</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Murchison Falls</h3>
+                        <p class="card-desc">Witness the world's most powerful waterfall. Safari drives to see giraffes, lions, and hippos.</p>
+                        <div class="card-footer">
+                            <div class="price">$180 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Murchison Falls')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 6: Jinja -->
+                <div class="card animate-on-scroll">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1534234828563-0259979e6489?w=800" alt="Jinja Source of the Nile">
+                        <span class="card-badge">Adventure</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Jinja Adventure</h3>
+                        <p class="card-desc">Source of the Nile! White water rafting, bungee jumping, and boat cruises on the Nile River.</p>
+                        <div class="card-footer">
+                            <div class="price">$95 <span>/ person</span></div>
+                            <a href="#booking" class="btn" onclick="selectPackage('Jinja Adventure')">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Photo Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="Uganda Landscape">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1547471080-75451c1c6424?w=600" alt="African Elephant">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1572536147278-ac53a027438e?w=600" alt="Lake Bunyonyi">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=600" alt="Mountain Gorilla">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=600" alt="African Lion">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1523805009345-7448845a9c53?w=600" alt="African Safari">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600" alt="Camping Uganda">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600" alt="Uganda Sunset">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i> View</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img src="" alt="Gallery Image" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Traveler Reviews</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The gorilla trekking experience was life-changing! Our guide was knowledgeable and made us feel safe throughout. Highly recommend A & G Nextstop!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah M.</h4>
+                            <p>United Kingdom</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Lake Bunyonyi exceeded all expectations. The accommodation was perfect and the canoe trip at sunset was magical. Thank you for an unforgettable trip!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="James" class="author-avatar">
+                        <div class="author-info">
+                            <h4>James K.</h4>
+                            <p>Canada</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Professional service from start to finish. The itinerary was well-planned and flexible. Great value for money. Will definitely book again!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emma L.</h4>
+                            <p>Australia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div style="max-width:800px;margin:auto">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What's the best time to visit Uganda?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Uganda can be visited year-round, but the best times are June-August and December-February (dry seasons) for wildlife viewing and trekking. Gorilla permits sell out fast, so book 3-6 months in advance!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I need vaccinations?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, Yellow Fever vaccination is mandatory for entry. We also recommend Malaria prophylaxis, Typhoid, and Hepatitis A/B. Consult your travel doctor 4-6 weeks before departure.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What's included in tour prices?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most packages include accommodation, meals, park fees, transport, and expert guides. Gorilla permits are additional ($800 for foreigners). We provide a detailed breakdown before booking.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is Uganda safe for tourists?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Uganda is one of Africa's safest destinations for travelers. Our guides monitor local conditions, and we provide 24/7 support. We follow all government safety protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Adventure</h2>
+            </div>
+            <div class="booking-container">
+                <form id="bookingForm" onsubmit="handleBooking(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" class="form-control" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone (with country code) *</label>
+                            <input type="tel" class="form-control" required placeholder="+256 700 123 456">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Number of Travelers *</label>
+                            <input type="number" class="form-control" min="1" max="20" required value="1">
+                        </div>
+                        <div class="form-group full">
+                            <label><i class="fas fa-map-marked-alt"></i> Select Package *</label>
+                            <select id="packageSelect" class="form-control" required>
+                                <option value="">Choose a tour...</option>
+                                <option value="Mahoma Falls">Mahoma Falls Adventure - $50/person</option>
+                                <option value="Lake Bunyonyi">Lake Bunyonyi Getaway - $120/person</option>
+                                <option value="Queen Elizabeth NP">Queen Elizabeth Safari - $200/person</option>
+                                <option value="Gorilla Trekking">Gorilla Trekking Experience - $750/person</option>
+                                <option value="Murchison Falls">Murchison Falls Tour - $180/person</option>
+                                <option value="Jinja Adventure">Jinja Adventure - $95/person</option>
+                                <option value="Custom">Custom Itinerary (Contact Us)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Preferred Travel Date *</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-comment-alt"></i> Special Requests</label>
+                            <textarea class="form-control" rows="3" placeholder="Dietary needs, accessibility, etc."></textarea>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin:1.5rem 0 1rem;color:var(--primary)"><i class="fas fa-credit-card"></i> Payment Method</h3>
+                    <p style="color:var(--gray);margin-bottom:1rem;font-size:0.95rem">Secure payment options. Full payment or 30% deposit accepted.</p>
+                    
+                    <div class="payment-options">
+                        <div class="payment-card selected" onclick="selectPayment(this, 'Mobile Money')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Mobile Money</h4>
+                            <small>MTN / Airtel Uganda</small>
+                        </div>
+                        <div class="payment-card" onclick="selectPayment(this, 'Credit Card')">
+                            <i class="fas fa-credit-card"></i>
+                            <h4>Credit Card</h4>
+                            <small>Visa / Mastercard</small>
+                        </div>
+                        <div class="payment-card" onclick="selectPayment(this, 'Bank Transfer')">
+                            <i class="fas fa-university"></i>
+                            <h4>Bank Transfer</h4>
+                            <small>Direct Deposit</small>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedPayment" value="Mobile Money">
+                    
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1.5rem;font-size:1.1rem">
+                        <i class="fas fa-lock"></i> Confirm Booking & Proceed to Payment
+                    </button>
+                    <p style="text-align:center;margin-top:1rem;font-size:0.9rem;color:var(--gray)">
+                        <i class="fas fa-shield-alt"></i> Your data is secure. We never share your information.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h3><i class="fas fa-gift"></i> Get Exclusive Travel Deals</h3>
+            <p>Subscribe for early-bird discounts, travel tips, and Uganda inspiration</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>A & G Nextstop Tours</h3>
+                    <p style="margin:1rem 0;line-height:1.8">Your trusted partner for authentic Ugandan adventures. Locally owned, eco-conscious, and passionate about creating memories that last a lifetime.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#destinations"><i class="fas fa-chevron-right"></i> Tour Packages</a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-right"></i> Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kampala, Uganda<br><small>Plot 45, Buganda Road</small></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>
+                            <a href="tel:+256743931227" style="color:inherit;text-decoration:none">+256 743 931 227</a><br>
+                            <a href="tel:+256788062227" style="color:inherit;text-decoration:none">+256 788 062 227</a><br>
+                            <small>Mon-Fri: 8AM-6PM EAT</small>
+                        </span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span><a href="mailto:info@agnextstop.com" style="color:inherit;text-decoration:none">info@agnextstop.com</a></span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> A & G Nextstop Tours & Travels. All Rights Reserved. | <a href="#" style="color:var(--secondary);text-decoration:none">Privacy Policy</a> | <a href="#" style="color:var(--secondary);text-decoration:none">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/256743931227?text=Hello!%20I'm%20interested%20in%20booking%20a%20tour%20to%20Uganda." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Booking Request Received! 🎉</h3>
+            <p>Thank you, <strong id="modalName">Traveler</strong>! We've received your request for <strong id="modalPackage">Selected Tour</strong>. Our team will contact you within 24 hours to confirm details and process payment.</p>
+            <button class="modal-close" onclick="closeModal()">Continue Exploring</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Hide loader when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 800);
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Active Nav Link on Scroll
+        const sections = document.querySelectorAll('section[id], .hero');
+        const navItems = document.querySelectorAll('.nav-links a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // Payment Selection
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-card').forEach(card => 
+                card.classList.remove('selected')
+            );
+            element.classList.add('selected');
+            document.getElementById('selectedPayment').value = method;
+        }
+
+        // Package Selection from Destination Cards
+        function selectPackage(packageName) {
+            const select = document.getElementById('packageSelect');
+            select.value = packageName;
+            document.querySelector('#booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Gallery Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Close lightbox on background click or Escape key
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Form Handling
+        function handleBooking(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = e.target.querySelector('input[type="text"]').value;
+            const email = e.target.querySelector('input[type="email"]').value;
+            const phone = e.target.querySelector('input[type="tel"]').value;
+            const packageVal = document.getElementById('packageSelect').value;
+            
+            if (!name || !email || !phone || !packageVal) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // In production: send to backend via fetch()
+            // For demo: show success modal
+            document.getElementById('modalName').textContent = name.split(' ')[0];
+            document.getElementById('modalPackage').textContent = packageVal;
+            document.getElementById('successModal').classList.add('active');
+            
+            // Reset form
+            e.target.reset();
+            document.querySelectorAll('.payment-card')[0].classList.add('selected');
+            document.getElementById('selectedPayment').value = 'Mobile Money';
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+        
+        // Newsletter Handling
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            alert(`Thanks for subscribing! We'll send exclusive deals to ${email}`);
+            e.target.reset();
+        }
+
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Initialize: trigger animation for elements already in view
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                    el.classList.add('animated');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
